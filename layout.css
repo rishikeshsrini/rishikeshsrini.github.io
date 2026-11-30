@@ -1,0 +1,134 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fcfcfd;
+  --ink: #202530;
+  --muted: #545e6c;
+  --link: #294d79;
+  --rule: #dbe0e7;
+  font-family: system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171a21;
+    --ink: #eceef3;
+    --muted: #bbc2cf;
+    --link: #a9c9f7;
+    --rule: #3a424f;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.page {
+  display: grid;
+  /* Reserve room for the text before the portrait reaches its natural width. */
+  grid-template-columns: clamp(32%, calc(100% - 24rem), 413px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "profile menu"
+    "profile content";
+  align-items: start;
+  column-gap: clamp(0.875rem, 5vw, 4rem);
+  width: min(100% - 2rem, 70.75rem);
+  margin-inline: auto;
+  padding-top: clamp(1.75rem, 6vw, 3.5rem);
+  overflow-wrap: anywhere;
+}
+
+.profile {
+  grid-area: profile;
+  text-align: center;
+}
+
+.profile-photo {
+  display: block;
+  width: auto;
+  max-width: 81%;
+  height: auto;
+  margin-top: 0.85rem;
+  margin-inline: auto;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.15rem 0.8rem;
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+nav {
+  grid-area: menu;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  padding-block: 0.35rem 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+a[href] {
+  color: var(--link);
+  text-underline-offset: 0.19em;
+}
+
+a[href]:hover { text-decoration-thickness: 0.12em; }
+
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  transform: translateY(-160%);
+  background: var(--paper);
+  padding: 0.35rem 0.75rem;
+}
+
+.skip-link:focus { transform: none; }
+
+main {
+  grid-area: content;
+  padding-block: 1.5rem 3rem;
+}
+
+h1, h2 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(1rem, 5.5vw, 2.5rem);
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  margin-bottom: 0.4rem;
+  font-size: 1.2rem;
+}
+
+section + section { margin-top: 1.65rem; }
+[id] { scroll-margin-block-start: 1rem; }
+p { margin: 0; }
+p + p { margin-top: 0.6rem; }
+ul { margin: 0; padding-inline-start: 1.2rem; }
+li + li { margin-top: 0.35rem; }
+.publications li + li { margin-top: 0.95rem; }
+.publication-details { display: block; color: var(--muted); }
+.construction { color: var(--muted); }
